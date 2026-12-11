@@ -17,7 +17,7 @@
 #define WATCHDOG_MS 300        // Inget kommando pa 300 ms -> nodstopp
 #define CRASH_BACKUP_MS 600    // Backtid efter krock
 #define CRASH_ROTATE_MS 500    // Rotationstid efter krock
-#define MAX_FORWARD_PROX 40    // Max framhastighet nar avstandssensor reagerar
+#define MAX_FORWARD_PROX 80    // Max framhastighet nar avstandssensor reagerar
 
 // ==================== OBJEKT ====================
 MecanumDrive robotDrive;
