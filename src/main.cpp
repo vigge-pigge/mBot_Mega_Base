@@ -125,5 +125,8 @@ void loop() {
         commandReceived = false;
     }
 
+    statusLEDs.updateDrivingAnimation();
+    statusLEDs.updateIdleAnimation();
+
     delay(10);
 }
