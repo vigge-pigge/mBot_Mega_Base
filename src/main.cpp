@@ -17,6 +17,8 @@
 #define WATCHDOG_MS 300        // Inget kommando pa 300 ms -> nodstopp
 #define CRASH_BACKUP_MS 600    // Backtid efter krock
 #define CRASH_ROTATE_MS 500    // Rotationstid efter krock
+#define CRASH_BACKUP_SPEED 100
+#define CRASH_ROTATE_SPEED 100
 #define MAX_FORWARD_PROX 80    // Max framhastighet nar avstandssensor reagerar
 
 // ==================== OBJEKT ====================
@@ -105,9 +107,9 @@ void loop() {
         robotDrive.stop();
         statusLEDs.showCrash();
         delay(300);
-        robotDrive.moveBackward(50);
+        robotDrive.moveBackward(CRASH_BACKUP_SPEED);
         delay(CRASH_BACKUP_MS);
-        if (leftHit) { robotDrive.rotateRight(80); } else { robotDrive.rotateLeft(80); }
+        if (leftHit) { robotDrive.rotateRight(CRASH_ROTATE_SPEED); } else { robotDrive.rotateLeft(CRASH_ROTATE_SPEED); }
         delay(CRASH_ROTATE_MS);
         robotDrive.stop();
         statusLEDs.showIdle();
